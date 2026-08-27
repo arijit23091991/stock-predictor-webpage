@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stock Plotter</title>
+</head>
+
+<body>
+    <h1>Stock Plotter</h1>
+    <form method="post" action="/plot">
+        <label for="ticker">Ticker:</label>
+        <input type="text" id="ticker" name="ticker" placeholder="AAPL" required>
+        <button type="submit">Plot</button>
+    </form>
+
+    {% if error %}
+    <p style="color: red">{{ error }}</p>
+    {% endif %}
+
+    {% if ticker %}
+    <h2>Results for {{ ticker }}</h2>
+    {% if current_price %}
+    <p><strong>Current price:</strong> {{ current_price }}</p>
+    {% endif %}
+    {% if predicted_price %}
+    <p><strong>Predicted next price:</strong> {{ predicted_price }}</p>
+    {% endif %}
+    {% if img_data %}
+    <img src="data:image/png;base64,{{ img_data }}" alt="plot" style="max-width:100%;height:auto;" />
+    {% endif %}
+    {% endif %}
+</body>
+
+</html>
